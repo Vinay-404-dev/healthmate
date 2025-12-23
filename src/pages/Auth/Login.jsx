@@ -6,14 +6,14 @@ import logo from "/vite.svg";
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("patient");
+  const [role, setRole] = useState("patient"); // UI ke liye rehne do
 
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // 🔹 Get user from localStorage (saved during signup)
+    // 🔹 Get user saved during signup
     const storedUser = JSON.parse(localStorage.getItem("signupUser"));
 
     if (!storedUser) {
@@ -21,13 +21,9 @@ export default function Login() {
       return;
     }
 
-    // 🔹 Validate credentials
-    if (
-      email === storedUser.email &&
-      password === storedUser.password &&
-      role === storedUser.role
-    ) {
-      // Save logged-in user
+    // 🔹 Validate ONLY email & password
+    if (email === storedUser.email && password === storedUser.password) {
+      // 🔹 Save logged-in user (REAL role from signup)
       localStorage.setItem(
         "currentUser",
         JSON.stringify({
@@ -37,12 +33,16 @@ export default function Login() {
         })
       );
 
-      // Role based redirect
-      if (role === "patient") navigate("/patient/dashboard");
-      else if (role === "doctor") navigate("/doctor/dashboard");
-      else if (role === "admin") navigate("/admin/dashboard");
+      // 🔹 Role based redirect (signup role)
+      if (storedUser.role === "patient") {
+        navigate("/patient/dashboard");
+      } else if (storedUser.role === "doctor") {
+        navigate("/doctor/dashboard");
+      } else if (storedUser.role === "admin") {
+        navigate("/admin/dashboard");
+      }
     } else {
-      alert("Invalid email, password, or role");
+      alert("Invalid email or password");
     }
   };
 
@@ -98,6 +98,7 @@ export default function Login() {
           className="border border-gray-500 px-4 py-2 rounded-lg bg-gray-800 text-white"
         />
 
+        {/* Role dropdown UI ke liye rehne do (logic use nahi ho raha) */}
         <select
           value={role}
           onChange={(e) => setRole(e.target.value)}
