@@ -6,34 +6,37 @@ import logo from "/vite.svg";
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("patient"); // UI ke liye rehne do
+  const [role, setRole] = useState("patient"); // UI ke liye hi hai
 
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // 🔹 Get user saved during signup
+    // 🔹 User jo signup me save hua tha
     const storedUser = JSON.parse(localStorage.getItem("signupUser"));
 
     if (!storedUser) {
-      alert("No user found. Please sign up first.");
+      alert("No account found. Please sign up first.");
       return;
     }
 
-    // 🔹 Validate ONLY email & password
-    if (email === storedUser.email && password === storedUser.password) {
-      // 🔹 Save logged-in user (REAL role from signup)
+    // 🔹 Sirf email + password validate hoga
+    if (
+      email === storedUser.email &&
+      password === storedUser.password
+    ) {
+      // 🔹 Logged-in user save karo
       localStorage.setItem(
         "currentUser",
         JSON.stringify({
           name: storedUser.name,
           email: storedUser.email,
-          role: storedUser.role,
+          role: storedUser.role, // REAL role from signup
         })
       );
 
-      // 🔹 Role based redirect (signup role)
+      // 🔹 Role based redirect
       if (storedUser.role === "patient") {
         navigate("/patient/dashboard");
       } else if (storedUser.role === "doctor") {
@@ -98,7 +101,7 @@ export default function Login() {
           className="border border-gray-500 px-4 py-2 rounded-lg bg-gray-800 text-white"
         />
 
-        {/* Role dropdown UI ke liye rehne do (logic use nahi ho raha) */}
+        {/* Role dropdown sirf UI ke liye */}
         <select
           value={role}
           onChange={(e) => setRole(e.target.value)}
