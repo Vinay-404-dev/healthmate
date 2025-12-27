@@ -1,4 +1,4 @@
-# 🏥 HealthMate – Smart Healthcare Management System (Frontend)
+# 🏥 HealthMate – Smart Healthcare Management System 
 
 HealthMate is a modern, role-based healthcare management web application built using **React**, **Tailwind CSS**, and **Framer Motion**.  
 The project focuses on creating a smooth, responsive, and visually rich **frontend experience** for Patients, Doctors, and Admins
